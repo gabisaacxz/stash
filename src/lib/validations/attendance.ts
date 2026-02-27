@@ -5,6 +5,9 @@ import { z } from "zod";
  * shape and validation rules of Attendance data.
  */
 
+// 1. Define DutyType Enum for Attendance Logs
+export const DutyType = z.enum(["REGULAR", "OVERTIME", "NIGHT_DIFF"]);
+
 export enum WorkCategory {
   HEAD_OFFICE = "HEAD_OFFICE",
   FIELD = "FIELD"
@@ -21,7 +24,8 @@ export const DEPARTMENTS = [
 
 export const attendanceFormSchema = z
   .object({
-    userId: z.string().email("Invalid company email address"),
+    // Changed to string() because userId in DB is a UUID, not an email
+    userId: z.string().min(1, "User ID is required"), 
     workCategory: z.nativeEnum(WorkCategory),
     siteId: z.string().optional(),
     department: z.string().optional(),
